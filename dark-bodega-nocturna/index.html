@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bodega Andalucía · Nocturna · Hanau</title>
+<meta name="description" content="Spanische Bodega in Hanau-Steinheim. Tapas, Paella, Vinos. Bei Kerzenlicht. Frauengeführt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0C0907;
+    --bg-2:#15110D;
+    --bg-3:#1E1812;
+    --bone:#EFE6D8;
+    --bone-soft:rgba(239,230,216,.65);
+    --bone-faint:rgba(239,230,216,.18);
+    --saffron:#D89A2C;
+    --saffron-glow:#F0B340;
+    --wine:#7A1E22;
+    --wine-deep:#3F0E10;
+    --line:rgba(239,230,216,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--bone);font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--saffron);color:var(--bg)}
+
+  /* Film grain overlay */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:100;mix-blend-mode:overlay;opacity:.35;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='280'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 0.85  0 0 0 0 0.6  0 0 0 0.4 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  /* Candle glow ambient */
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+    background:
+      radial-gradient(ellipse 60% 50% at 12% 18%, rgba(216,154,44,.10), transparent 60%),
+      radial-gradient(ellipse 70% 60% at 90% 90%, rgba(122,30,34,.16), transparent 60%);
+  }
+
+  .wrap{max-width:1320px;margin:0 auto;padding:0 36px}
+  @media (max-width:720px){.wrap{padding:0 22px}}
+
+  /* === NAV === */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px) saturate(1.2);background:rgba(12,9,7,.6);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:20px 36px}
+  .brand{font-family:"Cormorant Garamond";font-style:italic;font-weight:400;font-size:26px;letter-spacing:.5px;color:var(--bone)}
+  .brand .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--saffron);margin:0 10px;vertical-align:middle;box-shadow:0 0 12px var(--saffron-glow)}
+  .nav-links{display:flex;gap:38px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:400;color:var(--bone-soft)}
+  .nav-links a{position:relative;padding:6px 0;transition:color .3s ease}
+  .nav-links a:hover{color:var(--saffron)}
+  .nav-cta{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--saffron);border:1px solid var(--saffron);padding:13px 24px;border-radius:0;transition:all .3s ease;position:relative;overflow:hidden}
+  .nav-cta::before{content:"";position:absolute;inset:0;background:var(--saffron);transform:translateY(101%);transition:transform .35s ease;z-index:-1}
+  .nav-cta:hover{color:var(--bg)}
+  .nav-cta:hover::before{transform:translateY(0)}
+  @media (max-width:900px){.nav-links{display:none}}
+
+  /* === HERO === */
+  .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:80px 0 60px;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:-1}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.42;filter:contrast(1.05) saturate(.9)}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(12,9,7,.85) 0%, rgba(12,9,7,.55) 40%, rgba(12,9,7,.95) 100%)}
+  .hero-bg::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center, transparent 30%, var(--bg) 90%)}
+
+  .hero-eyebrow{display:flex;align-items:center;gap:18px;font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--saffron);margin-bottom:42px;opacity:.9}
+  .hero-eyebrow::before,.hero-eyebrow::after{content:"";flex:0 0 60px;height:1px;background:linear-gradient(to right,transparent,var(--saffron),transparent)}
+  .hero-eyebrow::after{background:linear-gradient(to right,var(--saffron),transparent)}
+
+  h1.display{
+    font-family:"Cormorant Garamond";font-weight:300;font-size:clamp(64px,11vw,180px);line-height:.92;letter-spacing:-.02em;text-align:center;color:var(--bone);
+  }
+  h1.display em{font-style:italic;font-weight:400;color:var(--saffron);text-shadow:0 0 60px rgba(240,179,64,.3)}
+  h1.display .amp{font-style:italic;font-weight:300;color:var(--bone-soft)}
+
+  .hero-sub{max-width:600px;margin:46px auto 0;font-size:18px;line-height:1.7;color:var(--bone-soft);text-align:center;font-weight:300}
+
+  .hero-actions{display:flex;justify-content:center;gap:18px;margin-top:48px;flex-wrap:wrap}
+  .btn-saffron{background:var(--saffron);color:var(--bg);padding:18px 34px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;transition:all .35s ease;display:inline-flex;align-items:center;gap:14px;position:relative;overflow:hidden}
+  .btn-saffron:hover{background:var(--saffron-glow);box-shadow:0 0 30px rgba(240,179,64,.35);transform:translateY(-1px)}
+  .btn-saffron svg{width:14px;height:14px}
+  .btn-line{padding:18px 34px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--bone);border:1px solid var(--bone-faint);transition:all .35s ease;display:inline-flex;align-items:center;gap:12px}
+  .btn-line:hover{border-color:var(--saffron);color:var(--saffron)}
+
+  .hero-scroll{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--bone-soft);writing-mode:vertical-rl;display:flex;align-items:center;gap:14px}
+  .hero-scroll::after{content:"";display:block;width:1px;height:50px;background:linear-gradient(to bottom,var(--saffron),transparent);animation:pulse 2s ease infinite}
+  @keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+  /* === DIVIDER · USP === */
+  .strip{padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2);overflow:hidden}
+  .strip-track{display:flex;gap:80px;white-space:nowrap;font-family:"Cormorant Garamond";font-style:italic;font-size:28px;color:var(--saffron);animation:scroll 42s linear infinite}
+  .strip-track span{display:inline-flex;align-items:center;gap:80px}
+  .strip-track span::after{content:"·";color:var(--wine)}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* === SECTIONS === */
+  section{padding:140px 0;position:relative}
+  @media (max-width:720px){section{padding:90px 0}}
+  .section-head{margin-bottom:80px;text-align:center}
+  .section-num{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.4em;color:var(--saffron);margin-bottom:24px}
+  .section-title{font-family:"Cormorant Garamond";font-weight:300;font-size:clamp(40px,6vw,80px);line-height:1;letter-spacing:-.015em;color:var(--bone)}
+  .section-title em{font-style:italic;color:var(--saffron)}
+  .section-rule{display:block;width:60px;height:1px;background:var(--saffron);margin:32px auto 0}
+
+  /* === STORY === */
+  .story-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center;max-width:1100px;margin:0 auto}
+  @media (max-width:900px){.story-grid{grid-template-columns:1fr;gap:50px}}
+  .story-photo{position:relative;aspect-ratio:3/4;overflow:hidden}
+  .story-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05);transition:transform 1.2s ease}
+  .story-photo:hover img{transform:scale(1.04)}
+  .story-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg, transparent 50%, rgba(122,30,34,.25))}
+  .story-photo::before{content:"";position:absolute;inset:18px;border:1px solid rgba(216,154,44,.4);z-index:2;pointer-events:none}
+
+  .story-text .kicker{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--saffron);margin-bottom:22px}
+  .story-text h2{font-family:"Cormorant Garamond";font-weight:300;font-size:clamp(40px,5.5vw,72px);line-height:1.02;letter-spacing:-.015em;margin-bottom:32px}
+  .story-text h2 em{font-style:italic;color:var(--saffron)}
+  .story-text p{font-size:18px;line-height:1.75;color:var(--bone-soft);margin-bottom:22px;font-weight:300;max-width:560px}
+  .story-text p.lead{font-size:22px;color:var(--bone);font-weight:300;font-family:"Cormorant Garamond";font-style:italic;line-height:1.5;margin-bottom:30px}
+  .story-sig{margin-top:40px;display:flex;align-items:center;gap:18px;font-family:"Cormorant Garamond";font-style:italic;font-size:24px;color:var(--bone)}
+  .story-sig::before{content:"";width:40px;height:1px;background:var(--saffron)}
+
+  /* === MENU === */
+  .menu{background:linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 50%,var(--bg) 100%)}
+  .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+  @media (max-width:720px){.menu-grid{grid-template-columns:1fr}}
+  .dish{padding:40px 36px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;transition:background .4s ease;position:relative}
+  .dish:nth-child(2n){border-right:0}
+  @media (max-width:720px){.dish{border-right:0;grid-template-columns:1fr;gap:24px}.dish:nth-child(2n){border-right:0}}
+  .dish:hover{background:var(--bg-3)}
+  .dish::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%) scaleY(0);transform-origin:center;width:2px;height:60%;background:var(--saffron);transition:transform .4s ease}
+  .dish:hover::before{transform:translateY(-50%) scaleY(1)}
+
+  .dish-info .tag{font-family:"JetBrains Mono";font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--saffron);margin-bottom:14px;display:block}
+  .dish-info h3{font-family:"Cormorant Garamond";font-weight:400;font-size:34px;line-height:1.05;color:var(--bone);margin-bottom:12px}
+  .dish-info h3 em{font-style:italic;color:var(--saffron)}
+  .dish-info p{font-size:14px;color:var(--bone-soft);line-height:1.6;max-width:480px}
+  .dish-price{font-family:"JetBrains Mono";font-weight:400;font-size:18px;color:var(--bone);text-align:right;white-space:nowrap;padding-left:20px;border-left:1px solid var(--line);align-self:stretch;display:flex;align-items:center}
+  @media (max-width:720px){.dish-price{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:20px;justify-self:start}}
+
+  .menu-foot{text-align:center;margin-top:80px}
+  .menu-foot p{font-family:"Cormorant Garamond";font-style:italic;font-size:24px;color:var(--bone-soft);margin-bottom:30px}
+
+  /* === FEATURE BLOCK · WINE === */
+  .feature{padding:160px 0;position:relative;overflow:hidden;background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .feature::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 50%, rgba(122,30,34,.4), transparent 60%);opacity:.6}
+  .feature-inner{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  @media (max-width:900px){.feature-inner{grid-template-columns:1fr}}
+  .feature-img{aspect-ratio:1;overflow:hidden;position:relative}
+  .feature-img img{width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.85)}
+  .feature-img::after{content:"";position:absolute;inset:24px;border:1px solid rgba(216,154,44,.45)}
+  .feature-text .kicker{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--saffron);margin-bottom:22px}
+  .feature-text h2{font-family:"Cormorant Garamond";font-weight:300;font-size:clamp(44px,6vw,84px);line-height:1;letter-spacing:-.02em;margin-bottom:30px}
+  .feature-text h2 em{font-style:italic;color:var(--saffron)}
+  .feature-text p{font-size:18px;line-height:1.75;color:var(--bone-soft);margin-bottom:24px;max-width:520px;font-weight:300}
+  .wine-list{margin-top:36px;display:flex;flex-direction:column;gap:14px;font-family:"JetBrains Mono";font-size:13px;color:var(--bone-soft);max-width:480px}
+  .wine-list div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .wine-list div span:first-child{color:var(--bone)}
+  .wine-list div span:last-child{color:var(--saffron)}
+
+  /* === GALLERY === */
+  .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  @media (max-width:720px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}
+  .g-item{position:relative;aspect-ratio:1;overflow:hidden;background:var(--bg-2)}
+  .g-item.tall{aspect-ratio:1/1.4}
+  .g-item.wide{grid-column:span 2;aspect-ratio:2/1}
+  .g-item img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05);transition:transform 1s ease, filter .5s ease}
+  .g-item:hover img{transform:scale(1.05);filter:saturate(1) contrast(1.1)}
+  .g-item::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(12,9,7,.6));pointer-events:none}
+
+  /* === RESERVE === */
+  .reserve{background:var(--bg);position:relative;overflow:hidden}
+  .reserve::before{content:"";position:absolute;top:0;left:50%;width:1px;height:100%;background:linear-gradient(to bottom,transparent,var(--saffron) 50%,transparent);opacity:.3}
+  @media (max-width:900px){.reserve::before{display:none}}
+  .reserve-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch}
+  @media (max-width:900px){.reserve-grid{grid-template-columns:1fr;gap:40px}}
+  .reserve-col{padding:80px 60px}
+  @media (max-width:720px){.reserve-col{padding:50px 0}}
+  .reserve-col .label{font-family:"JetBrains Mono";font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--saffron);margin-bottom:14px}
+  .reserve-col .value{font-family:"Cormorant Garamond";font-style:italic;font-weight:400;font-size:34px;line-height:1.15;color:var(--bone);margin-bottom:8px}
+  .reserve-col .meta{font-size:14px;color:var(--bone-soft);font-weight:300}
+  .reserve-row{padding:32px 0;border-bottom:1px solid var(--line)}
+  .reserve-row:last-child{border:0}
+  .reserve-row a{color:var(--saffron);transition:color .3s ease}
+  .reserve-row a:hover{color:var(--saffron-glow)}
+
+  .reserve-cta-block{text-align:center;padding:60px 0;border-top:1px solid var(--line)}
+  .reserve-cta-block .kicker{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.36em;text-transform:uppercase;color:var(--saffron);margin-bottom:18px}
+  .reserve-cta-block h3{font-family:"Cormorant Garamond";font-weight:300;font-size:clamp(36px,5vw,64px);line-height:1.05;color:var(--bone);margin-bottom:12px}
+  .reserve-cta-block h3 em{font-style:italic;color:var(--saffron)}
+  .reserve-cta-block p{font-size:16px;color:var(--bone-soft);max-width:520px;margin:0 auto 36px}
+  .reserve-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+
+  /* === FOOTER === */
+  footer{background:var(--bg);padding:80px 0 36px;border-top:1px solid var(--line)}
+  .foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px}
+  @media (max-width:720px){.foot-top{grid-template-columns:1fr 1fr;gap:40px}}
+  .foot-brand{font-family:"Cormorant Garamond";font-style:italic;font-weight:300;font-size:48px;line-height:1.05;color:var(--bone)}
+  .foot-brand .saffron{color:var(--saffron)}
+  .foot-brand p{font-family:"Plus Jakarta Sans";font-style:normal;font-size:14px;color:var(--bone-soft);margin-top:20px;max-width:320px;font-weight:300}
+  .foot-col h4{font-family:"JetBrains Mono";font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--saffron);margin-bottom:20px;font-weight:400}
+  .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:12px;font-size:14px;color:var(--bone-soft)}
+  .foot-col a{transition:color .3s ease}
+  .foot-col a:hover{color:var(--saffron)}
+  .foot-bar{display:flex;justify-content:space-between;align-items:center;padding-top:30px;border-top:1px solid var(--line);font-family:"JetBrains Mono";font-size:11px;letter-spacing:.12em;color:var(--bone-soft);flex-wrap:wrap;gap:14px}
+  .foot-bar a:hover{color:var(--saffron)}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity 1s ease, transform 1s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal-stagger > *{opacity:0;transform:translateY(24px);transition:opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1)}
+  .reveal-stagger.in > *{opacity:1;transform:none}
+  .reveal-stagger.in > *:nth-child(1){transition-delay:0ms}
+  .reveal-stagger.in > *:nth-child(2){transition-delay:90ms}
+  .reveal-stagger.in > *:nth-child(3){transition-delay:180ms}
+  .reveal-stagger.in > *:nth-child(4){transition-delay:270ms}
+  .reveal-stagger.in > *:nth-child(5){transition-delay:360ms}
+  .reveal-stagger.in > *:nth-child(6){transition-delay:450ms}
+  .reveal-stagger.in > *:nth-child(7){transition-delay:540ms}
+  .reveal-stagger.in > *:nth-child(8){transition-delay:630ms}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#">Bodega<span class="dot"></span>Andalucía</a>
+    <div class="nav-links">
+      <a href="#carta">Carta</a>
+      <a href="#vinos">Vinos</a>
+      <a href="#galeria">Atmósfera</a>
+      <a href="#reserva">Reserva</a>
+    </div>
+    <a class="nav-cta" href="tel:061815031221">Mesa Reservar</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=2000&q=85" alt="">
+  </div>
+  <div class="wrap">
+    <div class="hero-eyebrow">Una bodega en Hanau · Steinheim · Desde 2012</div>
+    <h1 class="display reveal">
+      Una <em>noche</em><br>
+      <span class="amp">en</span> <em>Andalucía</em>
+    </h1>
+    <p class="hero-sub reveal">Bei Kerzenlicht. Mit dem ersten Glas Manzanilla. Mit Tapas, die nicht eilen — und einem Tisch, an dem man bleibt, bis der letzte Wein leer ist.</p>
+    <div class="hero-actions reveal">
+      <a class="btn-saffron" href="tel:061815031221">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Tisch reservieren
+      </a>
+      <a class="btn-line" href="#carta">Karte ansehen →</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</header>
+
+<!-- USP STRIP -->
+<div class="strip">
+  <div class="strip-track">
+    <span>Tapas auténticas</span>
+    <span>Paella valenciana</span>
+    <span>Vinos de Jerez & Rioja</span>
+    <span>Frauengeführt</span>
+    <span>Seit 2012 in Steinheim</span>
+    <span>Tapas auténticas</span>
+    <span>Paella valenciana</span>
+    <span>Vinos de Jerez & Rioja</span>
+    <span>Frauengeführt</span>
+    <span>Seit 2012 in Steinheim</span>
+  </div>
+</div>
+
+<!-- STORY -->
+<section id="historia">
+  <div class="wrap">
+    <div class="story-grid">
+      <div class="story-photo reveal">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000&q=85" alt="Bodega Innenraum bei Kerzenlicht">
+      </div>
+      <div class="story-text reveal">
+        <div class="kicker">— Nuestra Historia</div>
+        <h2>Eine Bodega,<br>kein <em>Restaurant</em></h2>
+        <p class="lead">Wir mögen das Wort Restaurant nicht. Wir sind eine Bodega — ein Ort, an dem geredet, gelacht, geteilt und manchmal auch geweint wird.</p>
+        <p>Was vor über zehn Jahren als Idee zwischen zwei Freundinnen begann, ist heute ein Stück Andalusien zwischen Frankfurt und Aschaffenburg. Wir kochen wie unsere Großmütter — mit den Händen, mit Geduld und mit der Olive, die unser Lieferant aus Jaén jeden Monat schickt.</p>
+        <div class="story-sig">María & Team</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="carta">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-num">— 02 / Carta —</div>
+      <h2 class="section-title">Was heute am <em>Tisch</em> steht</h2>
+      <span class="section-rule"></span>
+    </div>
+
+    <div class="menu-grid reveal-stagger">
+      <article class="dish">
+        <div class="dish-info">
+          <span class="tag">Tapa clásica</span>
+          <h3>Patatas <em>Bravas</em></h3>
+          <p>Knusprige Kartoffeln · Salsa brava nach Madrid-Art · Aioli aus dem Mörser</p>
+        </div>
+        <div class="dish-price">€ 7,50</div>
+      </article>
+
+      <article class="dish">
+        <div class="dish-info">
+          <span class="tag">Tapa caliente</span>
+          <h3>Gambas al <em>Ajillo</em></h3>
+          <p>Garnelen in Olivenöl · viel Knoblauch · getrocknete Chili · Brot zum Auftunken</p>
+        </div>
+        <div class="dish-price">€ 12,90</div>
+      </article>
+
+      <article class="dish">
+        <div class="dish-info">
+          <span class="tag">Tapa fría</span>
+          <h3>Tortilla <em>Española</em></h3>
+          <p>Kartoffel-Eier-Omelett · innen noch saftig · wie es in Andalusien sein muss</p>
+        </div>
+        <div class="dish-price">€ 8,90</div>
+      </article>
+
+      <article class="dish">
+        <div class="dish-info">
+          <span class="tag">Del mar</span>
+          <h3>Pulpo a la <em>Gallega</em></h3>
+          <p>Oktopus · Kartoffel · Pimentón de la Vera · Olivenöl Virgen Extra</p>
+        </div>
+        <div class="dish-price">€ 16,50</div>
+      </article>
+
+      <article class="dish">
+        <div class="dish-info">
+          <span class="tag">De la tierra</span>
+          <h3>Berenjenas <em>con Miel</em></h3>
+          <p>Frittierte Auberginenstreifen · Rohrzuckerhonig aus Granada · Meersalz</p>
+        </div>
+        <div class="dish-price">€ 9,50</div>
+      </article>
+
+      <article class="dish">
+        <div class="dish-info">
+          <span class="tag">Para compartir</span>
+          <h3>Ibérico de <em>Bellota</em></h3>
+          <p>Eichel-Schinken · 36 Monate gereift · auf Holz · mit Picos</p>
+        </div>
+        <div class="dish-price">€ 18,00</div>
+      </article>
+    </div>
+
+    <div class="menu-foot reveal">
+      <p>— Komplette Karte mit allen Tapas, Hauptgängen und unserer Weinkarte —</p>
+      <a class="btn-line" href="#">Speisekarte als PDF →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE · WINE -->
+<section class="feature" id="vinos">
+  <div class="wrap">
+    <div class="feature-inner">
+      <div class="feature-img reveal">
+        <img src="https://images.unsplash.com/photo-1558346547-4439467bd1d5?w=1200&q=85" alt="Spanisches Weinglas im Kerzenlicht">
+      </div>
+      <div class="feature-text reveal">
+        <div class="kicker">— 03 / Vinos —</div>
+        <h2>Vom Glas<br>bis zur <em>Flasche</em></h2>
+        <p>Fünfzehn offene Weine. Über sechzig Flaschen aus Rioja, Ribera del Duero, Jerez, Penedès und Galicien. Wir öffnen, was zur Stimmung passt — und beraten ehrlich, nicht teuer.</p>
+        <div class="wine-list">
+          <div><span>Manzanilla La Guita · Sanlúcar</span><span>4,50 €</span></div>
+          <div><span>Tempranillo Crianza · Rioja Alta</span><span>5,50 €</span></div>
+          <div><span>Albariño · Rías Baixas</span><span>6,00 €</span></div>
+          <div><span>Pedro Ximénez · Montilla-Moriles</span><span>5,50 €</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="galeria">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-num">— 04 / Atmósfera —</div>
+      <h2 class="section-title">Bei <em>Kerzenlicht</em></h2>
+      <span class="section-rule"></span>
+    </div>
+    <div class="gallery-grid reveal-stagger">
+      <div class="g-item wide"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80" alt=""></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?w=800&q=80" alt=""></div>
+      <div class="g-item tall"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=800&q=80" alt=""></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=80" alt=""></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80" alt=""></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1572441713132-c542fc4fe282?w=800&q=80" alt=""></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVE -->
+<section class="reserve" id="reserva">
+  <div class="wrap">
+    <div class="reserve-grid">
+      <div class="reserve-col reveal">
+        <div class="reserve-row">
+          <div class="label">— Dirección</div>
+          <div class="value">Platz des Friedens 3</div>
+          <div class="meta">63456 Hanau · Steinheim</div>
+        </div>
+        <div class="reserve-row">
+          <div class="label">— Horario</div>
+          <div class="value">Di — So · 17:00 — 23:00</div>
+          <div class="meta">Montag Ruhetag · Feiertage nach Aushang</div>
+        </div>
+        <div class="reserve-row">
+          <div class="label">— Cómo llegar</div>
+          <div class="value"><a href="#">Route via Google Maps →</a></div>
+          <div class="meta">Parkplätze direkt am Platz · Bus 5 / Haltestelle Steinheim Mitte</div>
+        </div>
+      </div>
+      <div class="reserve-col reveal">
+        <div class="reserve-row">
+          <div class="label">— Teléfono</div>
+          <div class="value"><a href="tel:061815031221">06181 · 503 12 21</a></div>
+          <div class="meta">Reservierung am liebsten persönlich am Telefon</div>
+        </div>
+        <div class="reserve-row">
+          <div class="label">— Email</div>
+          <div class="value"><a href="mailto:info@bodega-andalucia.de">info@bodega-andalucia.de</a></div>
+          <div class="meta">Antwort meist am selben Tag</div>
+        </div>
+        <div class="reserve-row">
+          <div class="label">— Síguenos</div>
+          <div class="value"><a href="https://instagram.com/bodegaandalucia">@bodegaandalucia</a></div>
+          <div class="meta">Tagesgerichte, Weine der Woche, Events</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reserve-cta-block reveal">
+      <div class="kicker">— Hasta pronto —</div>
+      <h3>Wir <em>reservieren</em> deinen Tisch</h3>
+      <p>Unter der Woche oft spontan möglich. Freitags & samstags und für Gruppen ab 6 Personen bitten wir um vorherige Reservierung.</p>
+      <div class="reserve-actions">
+        <a class="btn-saffron" href="tel:061815031221">06181 · 503 12 21</a>
+        <a class="btn-line" href="mailto:info@bodega-andalucia.de">E-Mail schreiben</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand">Bodega<br><span class="saffron">Andalucía</span></div>
+        <p>Spanische Tapas, Paella und ehrliche Weine im Herzen von Hanau-Steinheim. Frauengeführt. Bei Kerzenlicht.</p>
+      </div>
+      <div class="foot-col">
+        <h4>— La Casa</h4>
+        <ul>
+          <li><a href="#historia">Historia</a></li>
+          <li><a href="#carta">Carta</a></li>
+          <li><a href="#vinos">Vinos</a></li>
+          <li><a href="#galeria">Atmósfera</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>— Visítanos</h4>
+        <ul>
+          <li>Platz des Friedens 3</li>
+          <li>63456 Hanau · Steinheim</li>
+          <li><a href="tel:061815031221">06181 503 12 21</a></li>
+          <li><a href="mailto:info@bodega-andalucia.de">info@bodega-andalucia.de</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>— Síguenos</h4>
+        <ul>
+          <li><a href="https://instagram.com/bodegaandalucia">Instagram</a></li>
+          <li><a href="#">Google Maps</a></li>
+          <li><a href="#">Tripadvisor</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <div>© 2026 · Bodega Andalucía · Murat Kocaslan</div>
+      <div><a href="#">Impressum</a> · <a href="#">Datenschutz</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io=new IntersectionObserver((entries)=>{
+    for(const e of entries){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}
+  },{threshold:.1,rootMargin:'0px 0px -80px 0px'});
+  document.querySelectorAll('.reveal,.reveal-stagger').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bodega Andalucía · Mockup-Auswahl</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inria+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Inria Sans",sans-serif;background:#1a1410;color:#f5edd8;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:60px 30px;gap:60px}
+  h1{font-family:"Fraunces";font-style:italic;font-weight:300;font-size:clamp(40px,7vw,80px);line-height:1;text-align:center;letter-spacing:-.02em}
+  h1 em{color:#e2a33b}
+  p.lead{max-width:560px;text-align:center;color:rgba(245,237,216,.7);font-size:17px;line-height:1.65}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:1100px;width:100%}
+  @media (max-width:760px){.grid{grid-template-columns:1fr}}
+  a.card{display:flex;flex-direction:column;background:#251c15;border:1px solid rgba(245,237,216,.12);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .35s ease, border-color .35s ease;position:relative}
+  a.card:hover{transform:translateY(-6px);border-color:#e2a33b}
+  .preview{aspect-ratio:16/10;display:grid;place-items:center;font-family:"Fraunces";font-style:italic;font-size:42px;letter-spacing:-.02em;line-height:1;text-align:center;padding:30px}
+  .preview.light{background:linear-gradient(135deg,#F4EAD2,#EFE2C2);color:#B84526}
+  .preview.dark{background:radial-gradient(ellipse at center,#1E1812,#0C0907);color:#D89A2C;border-bottom:1px solid #251c15}
+  .meta{padding:26px 28px 30px}
+  .tag{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#e2a33b;margin-bottom:10px}
+  .name{font-family:"Fraunces";font-weight:400;font-size:24px;margin-bottom:8px}
+  .desc{font-size:14px;color:rgba(245,237,216,.65);line-height:1.55}
+  .footer{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,237,216,.4);margin-top:20px}
+</style>
+</head>
+<body>
+  <div>
+    <h1>Bodega <em>Andalucía</em><br>· Mockup-Auswahl ·</h1>
+    <p class="lead" style="margin-top:30px">Zwei Design-Richtungen zur Vorstellung. Beide nutzen dieselbe Inhalts-Struktur, aber unterschiedliche Stimmungen. Klicken zum Öffnen.</p>
+  </div>
+  <div class="grid">
+    <a class="card" href="./light-tinta-y-sol/index.html">
+      <div class="preview light">Tinta y Sol</div>
+      <div class="meta">
+        <div class="tag">Variante A · hell · warm</div>
+        <div class="name">Tinta y Sol</div>
+        <div class="desc">Cremiges Papierweiß, Terracotta-Sonne, Olive. Editorial, freundlich, einladend — wie ein lichter Vormittag in Sevilla. Empfohlen für familiären Auftritt.</div>
+      </div>
+    </a>
+    <a class="card" href="./dark-bodega-nocturna/index.html">
+      <div class="preview dark">Bodega Nocturna</div>
+      <div class="meta">
+        <div class="tag">Variante B · dunkel · stimmungsvoll</div>
+        <div class="name">Bodega Nocturna</div>
+        <div class="desc">Charcoal, Saffran-Glow, Wein-Rot. Cinematisch, kerzenlichtwarm — wie ein später Abend in einer kleinen Bodega. Empfohlen für Wein-/Abend-Fokus.</div>
+      </div>
+    </a>
+  </div>
+  <div class="footer">— Mockups · Stand 2026-05-03 —</div>
+</body>
+</html>
